@@ -11,7 +11,7 @@ interface SkillGroup {
 }
 
 export const skills: SkillGroup[] = [
-  { category: 'Languages', technologies: ['JavaScript (ES6+)', 'TypeScript', 'Python'], learning: ['Python'] },
+  { category: 'Languages', technologies: ['JavaScript (ES6+)', 'TypeScript', 'Python'] },
   { category: 'Frontend', technologies: ['React.js', 'Next.js', 'Angular', 'Material UI', 'Formik', 'Yup', 'HTML5', 'CSS3'] },
   { category: 'Backend', technologies: ['Node.js', 'Express.js', 'LoopBack', 'FastAPI', 'REST API Development', 'OpenAPI / Swagger', 'TSOA'], learning: ['FastAPI'] },
   { category: 'Databases & ORM/ODM', technologies: ['PostgreSQL', 'Sequelize', 'MongoDB', 'Mongoose', 'Prisma', 'SQL'] },

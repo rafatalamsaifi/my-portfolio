@@ -1,0 +1,81 @@
+.dock {
+  display: contents;
+  --chat-dock-right: max(24px, env(safe-area-inset-right));
+  --chat-footer-clearance: calc(64px + max(16px, env(safe-area-inset-bottom)));
+  --chat-launcher-height: 46px;
+  --chat-panel-bottom: calc(var(--chat-footer-clearance) + var(--chat-launcher-height) + 12px);
+}
+
+.launcher {
+  position: fixed;
+  z-index: 20;
+  right: var(--chat-dock-right);
+  bottom: var(--chat-footer-clearance);
+  display: inline-flex;
+  border-radius: 14px;
+  color: var(--button-text);
+  font: 700 14px var(--heading-font);
+  transition: bottom 160ms ease;
+}
+
+.face {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--chat-launcher-height);
+  padding: 0 16px;
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  background: var(--accent);
+  box-shadow: 0 8px 26px var(--glow), 0 6px 18px rgb(0 0 0 / 18%);
+  /* Keep the hit target fixed and the bottom edge above the footer during the bounce. */
+  pointer-events: none;
+  transform-origin: center bottom;
+  transition: background-color 160ms ease, scale 100ms ease;
+}
+
+.launcher:hover .face { background: color-mix(in srgb, var(--accent) 87%, var(--text)); }
+.launcher:active .face { scale: .96; }
+
+.launcherIcon { display: grid; width: 18px; height: 18px; flex: none; }
+.launcherIcon svg {
+  grid-area: 1 / 1;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+.minus { opacity: 0; transform: rotate(90deg); }
+.launcher[aria-expanded="true"] .sparkles { opacity: 0; transform: rotate(-90deg); }
+.launcher[aria-expanded="true"] .minus { opacity: 1; transform: rotate(0); }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .launcher:hover .face { animation: launcher-bounce 600ms ease-in-out; }
+}
+
+@keyframes launcher-bounce {
+  0% { transform: scale(1, 1); }
+  25% { transform: scale(1.13, 0.92); }
+  50% { transform: scale(0.96, 1.07); }
+  75% { transform: scale(1.04, 0.98); }
+  100% { transform: scale(1, 1); }
+}
+
+.dock:has(:global(#portfolio-chat:modal)) .launcher { visibility: hidden; }
+.loading {
+  position: fixed;
+  z-index: 20;
+  right: var(--chat-dock-right);
+  bottom: var(--chat-panel-bottom);
+  padding: 8px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+@media (max-width: 640px), (max-height: 480px) {
+  .dock { --chat-dock-right: max(16px, env(safe-area-inset-right)); }
+  .launcher:not([data-footer-visible="true"]) { bottom: max(16px, env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launcher, .face, .launcherIcon svg { transition: none; }
+  .launcher:active .face { scale: none; }
+}

@@ -81,6 +81,8 @@
 }
 
 html { scroll-behavior: smooth; scroll-padding-block-start: var(--header-offset); }
+html[data-home-reload] { overflow-y: scroll; scroll-behavior: auto; }
+html[data-home-reload] > body { position: fixed; inset: 0 0 auto; }
 body { margin: 0; background: var(--background); color: var(--text); font-family: var(--body-font); font-size: 15px; }
 main { min-height: 65vh; }
 main:focus { outline: none; }
